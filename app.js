@@ -367,6 +367,13 @@ function setupLive(data) {
     $("live-status").textContent = "Saved key/proxy forgotten.";
   });
 
+  // A preconfigured proxy (config.js) means live is the default: run the
+  // refresh once on load. The labelled snapshot above stays as fallback.
+  if (proxyInput.value.trim()) {
+    $("live-status").textContent = "Live proxy configured — fetching a fresh sample…";
+    setTimeout(() => $("refresh-live").click(), 0);
+  }
+
   $("refresh-live").addEventListener("click", async () => {
     const proxy = proxyInput.value.trim().replace(/\/$/, "");
     const key = keyInput.value.trim();

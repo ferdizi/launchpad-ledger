@@ -3,4 +3,4 @@
 // e.g. "https://long-tail-proxy.example". Empty = visitors use their own
 // proxy URL or their own CoinGecko key. The snapshot dataset in
 // data/survival.json needs no proxy and no key.
-export const PROXY_BASE = "";
+export const PROXY_BASE = "https://long-tail-coingecko-proxy.vercel.app";
