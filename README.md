@@ -1,5 +1,8 @@
 # The Launchpad Ledger
 
+**Live demo:** https://ferdizi.github.io/launchpad-ledger/
+**Repo:** https://github.com/ferdizi/launchpad-ledger
+
 **What share of Solana launchpad tokens are still alive after 1, 7 and 30 days?**
 
 A data-journalism dashboard that samples pools created on Pump.fun, PumpSwap
@@ -129,8 +132,9 @@ test/                                          node --test unit tests
 ## Screenshots
 
 TODO: add screenshots/GIF of the dashboard (headline, survival curve, table)
-before submission. A headless-browser capture is planned; until then, run the
-quick start above — the snapshot renders exactly what judges will see.
+before submission. Headless Chromium was blocked in the build VM
+("Hatch WebGL domain policy is required for browser startup"), so no capture
+was taken there; the live demo above renders exactly what judges will see.
 
 ## Attribution & license
 
