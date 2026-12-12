@@ -1,0 +1,5 @@
+.env
+node_modules/
+pipeline/cache/
+pipeline/cache-probe/
+pipeline/*.log

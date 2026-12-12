@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Launchpad Ledger — Solana launchpad survival, measured</title>
+<meta name="description" content="Of tokens launched on Solana launchpads, what share still have real liquidity and trading activity after 1, 7 and 30 days? Sampled live from CoinGecko Onchain data, dead pools included.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2317130e'/%3E%3Ctext x='50' y='72' font-size='72' text-anchor='middle' fill='%23f7f2e7' font-family='Georgia,serif'%3EL%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-rule"></div>
+  <p class="kicker">Solana &middot; Launchpads &middot; Data journalism</p>
+  <h1>The Launchpad Ledger</h1>
+  <p class="dateline"><span id="dateline">Loading the latest sample&hellip;</span>
+    &middot; Data by <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a></p>
+  <div class="masthead-rule"></div>
+</header>
+
+<main>
+  <section class="lead">
+    <h2 id="headline">What share of launchpad tokens are still alive after a week?</h2>
+    <p class="standfirst" id="standfirst">
+      We sampled pools created 1, 7 and 30 days ago on Pump.fun, PumpSwap,
+      Raydium LaunchLab and Meteora DBC &mdash; dead pools included &mdash; and
+      checked which ones still hold real liquidity <em>and</em> real trading
+      activity today.
+    </p>
+    <div class="key-numbers" id="key-numbers" aria-label="Key numbers"></div>
+    <p class="definition">
+      <strong>&ldquo;Alive&rdquo;</strong> means reserve &ge; $1,000 <em>and</em>
+      at least $100 of volume <em>and</em> at least 10 trades in the last 24h.
+      Reserve alone flatters bonding curves &mdash; an abandoned pool still
+      holds curve SOL &mdash; so we report that number separately too.
+    </p>
+  </section>
+
+  <section>
+    <h3>Survival by launchpad and age</h3>
+    <p class="chart-note">Share of sampled pools still alive. Whiskers are the
+      95% Wilson interval; <span class="mono">n</span> is the sample size.
+      Where a launchpad was too small at that age, the age window was widened
+      &mdash; the table below records the exact window behind every bar.</p>
+    <div id="chart-bars" class="chart" role="img"
+      aria-label="Grouped bar chart of alive percentage by launchpad and age window"></div>
+    <div class="legend" id="legend-windows"></div>
+  </section>
+
+  <section>
+    <h3>The survival curve</h3>
+    <p class="chart-note">Same numbers as lines. PumpSwap is the odd one out:
+      its pools are created at graduation, so its &ldquo;age&rdquo; is time
+      since graduation, not since launch. It measures post-graduation
+      survival, not a graduation rate.</p>
+    <div id="chart-curve" class="chart" role="img"
+      aria-label="Line chart of alive percentage at 1, 7 and 30 days per launchpad"></div>
+    <div class="legend" id="legend-launchpads"></div>
+  </section>
+
+  <section>
+    <h3>Alive, zombie, or dead? The 7-day cohort</h3>
+    <p class="chart-note"><strong>Thriving</strong> = reserve &ge; $10k and
+      &ge; $1k daily volume. <strong>Alive</strong> = the headline definition.
+      <strong>Zombie</strong> = at least $100 of reserve remains but nobody
+      really trades it. <strong>Dead</strong> = under $100 of reserve left.</p>
+    <div id="chart-tiers" class="chart" role="img"
+      aria-label="Stacked bar chart of thriving, alive, zombie and dead shares in the 7-day cohort"></div>
+    <div class="legend" id="legend-tiers"></div>
+  </section>
+
+  <section>
+    <h3>The full table</h3>
+    <div class="table-wrap">
+      <table id="cohort-table">
+        <thead>
+          <tr>
+            <th>Launchpad</th><th>Age window</th><th>n</th><th>Cohort size est.</th>
+            <th>Alive %</th><th>95% CI</th><th>Reserve-only %</th>
+            <th>Any trade %</th><th>Median reserve</th><th>Median 24h vol</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="chart-note">Reserve-only % counts reserve &ge; $1,000 with no
+      activity requirement &mdash; the gap between it and Alive % is the
+      zombie overhang. Data by
+      <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>.</p>
+  </section>
+
+  <section>
+    <h3>Where the money still sits (7-day cohort)</h3>
+    <p class="chart-note">Reserve distribution buckets, and the deepest
+      surviving pools in the sample.</p>
+    <div id="buckets"></div>
+    <div id="top-survivors" class="survivors"></div>
+  </section>
+
+  <section class="share">
+    <h3>Share the finding</h3>
+    <textarea id="share-text" rows="6" readonly></textarea>
+    <button id="copy-share" type="button">Copy summary</button>
+    <span id="copy-status" role="status"></span>
+  </section>
+
+  <section class="live">
+    <h3>Refresh a live sample</h3>
+    <p>The numbers above are a snapshot dataset, so they load instantly and
+      can be audited. You can also pull a fresh, smaller 7-day sample
+      (2 pages per launchpad, up to 40 pools each) straight from CoinGecko:</p>
+    <label>Proxy base URL
+      <input id="proxy-base" type="url" placeholder="https://your-proxy.example" autocomplete="off">
+    </label>
+    <label>or your own CoinGecko API key
+      <input id="own-key" type="password" placeholder="CG-…" autocomplete="off">
+    </label>
+    <p class="chart-note">Your key is stored only in this browser's
+      localStorage and sent only to CoinGecko. A proxy is preferred: browsers
+      may block direct key calls. Never paste a key into a site you do not
+      trust &mdash; including this one; read the source first.</p>
+    <button id="refresh-live" type="button">Fetch live 7-day sample</button>
+    <button id="clear-key" type="button">Forget saved key/proxy</button>
+    <p id="live-status" role="status"></p>
+    <div id="live-results"></div>
+  </section>
+
+  <section class="methodology">
+    <h3>Methodology &amp; caveats</h3>
+    <div id="methodology-body"></div>
+    <p>Reproduce it: <span class="mono">node pipeline/sample.mjs</span> with
+      your own CoinGecko key (see the README). Raw API responses are cached
+      to disk, sampled pool addresses are published in
+      <a href="data/survival.json">data/survival.json</a>, and the statistics
+      code is unit-tested (<span class="mono">node --test</span>).</p>
+  </section>
+</main>
+
+<footer>
+  <div class="masthead-rule"></div>
+  <p>Built for the Superteam &times; CoinGecko Long Tail hackathon.
+    Onchain pool data by <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>.
+    Solana launchpads measured: Pump.fun, PumpSwap, Raydium LaunchLab, Meteora DBC.
+    Not financial advice; most launchpad tokens die, which is rather the point.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
